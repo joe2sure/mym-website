@@ -165,7 +165,7 @@ The client therefore does not send it yet (last write wins). To enable it, add `
 4. `E2E_ADMIN_EMAIL=… E2E_ADMIN_PASSWORD=… npm run test:e2e` (first time: `npx playwright install chromium`).
 
 ## Deploying
-- **Site (e.g. Vercel):** set `NEXT_PUBLIC_API_BASE_URL` to the API's public URL incl. `/api/v1` (it is baked in at build time).
+- **Site (e.g. Vercel):** set `NEXT_PUBLIC_SITE_URL` (your public domain) and `NEXT_PUBLIC_API_BASE_URL` to the API's public URL incl. `/api/v1` (it is baked in at build time).
 - **API:** add the site's origin to `CORS_ORIGINS`; put it behind a CDN that sends a geo header if you want accurate visitor countries; set `SERVE_ILLUSTRATIVE_CONTENT=false` and replace the seeded demo content via `/admin/content` before launch.
 - Fix the server repo gaps listed above (`tsconfig.build.json`, `.env.example`, `If-Match` in CORS) before relying on its build/deploy.
 
@@ -176,6 +176,15 @@ The client therefore does not send it yet (last write wins). To enable it, add `
 - **Account security** (`AccountSecurity`, on the member dashboard and the new admin **Account** page): change password (current + new + confirm) and *Sign out of all devices*. Both end every session, so the client signs out locally too — for sign-out-everywhere only **after** the server confirmed.
 - **Sign-out navigation is decided in one place.** `ProtectedRoute` reacts to the session ending and redirects to `/login`; the reason (`password-changed`, `signed-out-everywhere`) is passed through a one-shot notice (`sign-out-notice.ts`) so there is no second, racing redirect. `/login` shows the notice (only known keys are honoured).
 - No emails are sent by the client; delivery needs the server's email provider configured (`EMAIL_*` settings) — in dev without one, the code won't arrive.
+
+## Favicon, metadata & SEO
+- **Brand icons from the website logo (the flame):** `src/app/icon.svg` (modern browsers), `favicon.ico` (16/32/48 px), `apple-icon.png` (180), PWA icons `public/icon-192.png` / `icon-512.png`, and 1200×630 social share images (`opengraph-image.png`, `twitter-image.png`) with alt text. Next.js wires them into `<head>` automatically.
+- **Metadata** (`src/app/layout.tsx`, values in `modules/seo/site.ts`): title (42 chars) with a `%s | Meet Your Match` template, description (147 chars), canonical URL on the home page, Open Graph + Twitter large-image cards, `metadataBase`, theme colour, `robots` with large image/snippet previews, optional Google Search Console token.
+- **Crawling:** `robots.txt` (blocks `/admin` and `/dashboard`, links the sitemap), `sitemap.xml` (public home page only), web app manifest. `/admin`, `/dashboard`, `/login`, `/forgot-password` are `noindex` via an `X-Robots-Tag` header; login/forgot-password are deliberately *not* disallowed so crawlers can read that noindex.
+- **Structured data:** JSON-LD `Organization` + `WebSite` on the home page. Deliberately no ratings/reviews/prices/app claims — false structured data can get a site penalised.
+- **On-page:** one `<h1>`, section `<h2>`s, `lang="en"`; the footer's old "Demo landing page — all data illustrative" text was removed (it would have been indexed and contradicted real server-driven content).
+- **You must set** `NEXT_PUBLIC_SITE_URL` to the production domain (canonical URLs, sitemap, robots and share previews all derive from it; a build warning appears if it is left at localhost).
+- **Honest limits:** metadata makes the site eligible and well-presented; it does not by itself make it rank. The biggest remaining lever is **server-side rendering of the landing data** (features, steps, pricing and testimonials are currently fetched in the browser, so non-JavaScript crawlers and link previews see skeletons), followed by real content/backlinks and submitting the sitemap in Google Search Console. Share-card changes are cached by platforms — re-scrape with the Facebook Sharing Debugger / LinkedIn Post Inspector after deploying.
 
 ## Phase 9 candidates still open (optional, need your call)
 Contributions (Paystack) · avatar/content image uploads and an admin content editor · admin screens for plan-preference and traffic analytics (server endpoints exist) · server-side prefetch for the landing page · CSP · `If-Match` conflict handling once CORS allows it.

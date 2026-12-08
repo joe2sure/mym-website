@@ -48,7 +48,7 @@ export function Footer() {
         </div>
 
         <div className="flex flex-col gap-4 pt-8 text-[0.76rem] text-[var(--muted-on-ink)] sm:flex-row sm:items-center sm:justify-between">
-          <span>© {new Date().getFullYear()} Meet Your Match, Inc. Demo landing page — all data illustrative.</span>
+          <span>© {new Date().getFullYear()} Meet Your Match, Inc. All rights reserved.</span>
           <span>Made for people who want to log off, together.</span>
         </div>
       </div>

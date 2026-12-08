@@ -5,14 +5,14 @@ import { usePricing } from "@/modules/pricing";
 
 export function RegionSelector() {
   const { regions, view, isLoading, isSwitching, switchFailed, selectRegion } = usePricing();
-  const active = regions.find((r) => r.code === view?.activeCode);
+  const active = regions.find((r: any) => r.code === view?.activeCode);
 
   return (
     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap gap-2" aria-busy={isLoading}>
         {isLoading
           ? Array.from({ length: 5 }, (_, i) => <span key={i} className="h-8 w-16 animate-pulse rounded-full bg-[var(--paper-line)]/60" aria-hidden />)
-          : regions.map((r) => {
+          : regions.map((r: any) => {
               const isActive = r.code === view?.activeCode;
               return (
                 <button
