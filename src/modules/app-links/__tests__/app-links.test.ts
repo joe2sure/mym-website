@@ -9,8 +9,8 @@ describe("app links", () => {
   });
 
   it("publishes nothing until the signing details are configured", () => {
-    expect(assetLinks("com.example.mym", "")).toEqual([]);
-    expect(appleAppSiteAssociation("", "com.example.mym").applinks.details).toEqual([]);
+    expect(assetLinks("com.meetsyourmatch.app", "")).toEqual([]);
+    expect(appleAppSiteAssociation("", "com.meetsyourmatch.app").applinks.details).toEqual([]);
   });
 
   it("builds both verification files", () => {

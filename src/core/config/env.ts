@@ -49,9 +49,9 @@ export const env = {
   app: {
     storeUrlAndroid: (process.env.NEXT_PUBLIC_STORE_URL_ANDROID ?? "").trim(),
     storeUrlIos: (process.env.NEXT_PUBLIC_STORE_URL_IOS ?? "").trim(),
-    androidPackageName: (process.env.ANDROID_PACKAGE_NAME ?? "").trim() || "com.example.mym",
+    androidPackageName: (process.env.ANDROID_PACKAGE_NAME ?? "").trim() || "com.meetsyourmatch.app",
     androidCertFingerprints: (process.env.ANDROID_SHA256_CERT_FINGERPRINTS ?? "").trim(),
     appleTeamId: (process.env.APPLE_TEAM_ID ?? "").trim(),
-    appleBundleId: (process.env.APPLE_BUNDLE_ID ?? "").trim() || "com.example.mym",
+    appleBundleId: (process.env.APPLE_BUNDLE_ID ?? "").trim() || "com.meetsyourmatch.app",
   },
 } as const;
