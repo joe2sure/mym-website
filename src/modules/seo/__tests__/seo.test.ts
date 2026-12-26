@@ -70,9 +70,9 @@ describe("crawler files", () => {
     for (const p of ["/admin", "/dashboard"]) expect(NOINDEX_PATHS).toContain(p);
   });
 
-  it("the sitemap lists only the public home page, with an absolute URL", () => {
+  it("the sitemap lists only the public home and legal pages, with absolute URLs", () => {
     const entries = sitemap();
-    expect(entries.map((e) => e.url)).toEqual([absoluteUrl("/")]);
+    expect(entries.map((e) => e.url)).toEqual(["/", "/privacy", "/terms"].map((p) => absoluteUrl(p)));
     for (const p of NOINDEX_PATHS) expect(entries.some((e) => e.url.includes(p))).toBe(false);
   });
 });

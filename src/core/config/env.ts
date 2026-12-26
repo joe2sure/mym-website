@@ -42,4 +42,16 @@ export const env = {
   /** Base URL of the Meet Your Match API, including the version prefix. No trailing slash. */
   apiBaseUrl: readApiBaseUrl(),
   isProd: process.env.NODE_ENV === "production",
+  /**
+   * The mobile app's links. All optional. The signing values are only read on the server, by the two
+   * /.well-known files that let phones open invite links in the app.
+   */
+  app: {
+    storeUrlAndroid: (process.env.NEXT_PUBLIC_STORE_URL_ANDROID ?? "").trim(),
+    storeUrlIos: (process.env.NEXT_PUBLIC_STORE_URL_IOS ?? "").trim(),
+    androidPackageName: (process.env.ANDROID_PACKAGE_NAME ?? "").trim() || "com.example.mym",
+    androidCertFingerprints: (process.env.ANDROID_SHA256_CERT_FINGERPRINTS ?? "").trim(),
+    appleTeamId: (process.env.APPLE_TEAM_ID ?? "").trim(),
+    appleBundleId: (process.env.APPLE_BUNDLE_ID ?? "").trim() || "com.example.mym",
+  },
 } as const;

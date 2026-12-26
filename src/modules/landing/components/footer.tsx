@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function Footer() {
   return (
     <footer className="bg-[var(--ink)] pb-10 pt-16">
@@ -39,9 +41,9 @@ export function Footer() {
             <div>
               <p className="section-label text-[var(--muted-on-ink)] mb-4">Legal</p>
               <ul className="space-y-2.5 text-[0.85rem] text-[var(--paper-text)]/80">
-                <li><a href="#" className="hover:text-[var(--flame)]">Privacy</a></li>
-                <li><a href="#" className="hover:text-[var(--flame)]">Terms</a></li>
-                <li><a href="#" className="hover:text-[var(--flame)]">Safety center</a></li>
+                <li><Link href="/privacy" className="hover:text-[var(--flame)]">Privacy</Link></li>
+                <li><Link href="/terms" className="hover:text-[var(--flame)]">Terms</Link></li>
+                <li><Link href="/#trust" className="hover:text-[var(--flame)]">Safety center</Link></li>
               </ul>
             </div>
           </div>
